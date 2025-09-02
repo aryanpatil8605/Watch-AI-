@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Ingish AI</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+          "imports": {
+            "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+          }
+        }
+    </script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Watch Ingish AI</h1>
+            <p>Your AI-powered expert for detailed watch reviews and comparisons.</p>
+        </header>
+
+        <div class="mode-selector">
+            <button id="mode-single" class="mode-btn active" aria-pressed="true">Single Review</button>
+            <button id="mode-compare" class="mode-btn" aria-pressed="false">Compare Watches</button>
+        </div>
+
+        <form id="review-form">
+            <div class="input-container">
+                <input type="text" id="watch-input-1" placeholder="e.g., Rolex Submariner, Omega Speedmaster..." required aria-label="Watch Name 1">
+            </div>
+            <div class="input-container hidden" id="watch-input-container-2">
+                <input type="text" id="watch-input-2" placeholder="e.g., Tudor Black Bay 58..." aria-label="Watch Name 2">
+            </div>
+            <button type="submit" id="submit-button" class="action-button">Get Review</button>
+        </form>
+
+        <div id="history-container" class="hidden">
+            <div class="history-header">
+                <h3>Recent Searches</h3>
+                <button id="clear-history-btn">Clear</button>
+            </div>
+            <ul id="history-list"></ul>
+        </div>
+
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing reviews and generating imagery...</p>
+        </div>
+        <div id="error-container" class="hidden"></div>
+        <section id="results-container" aria-live="polite"></section>
+    </main>
+    
+    <div id="toast-container"></div>
+    
+    <!-- Share Modal -->
+    <div id="share-modal-overlay" class="hidden"></div>
+    <div id="share-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+        <div class="modal-header">
+            <h2 id="share-modal-title">Share Review</h2>
+            <button id="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-content">
+            <button id="share-copy-text">Copy as Plain Text</button>
+            <button id="share-copy-markdown">Copy as Markdown</button>
+            <a id="share-reddit" href="#" target="_blank" rel="noopener noreferrer" class="share-link-btn">Share to Reddit</a>
+            <a id="share-twitter" href="#" target="_blank" rel="noopener noreferrer" class="share-link-btn">Share to X (Twitter)</a>
+            <a id="share-email" href="#" class="share-link-btn">Share via Email</a>
+        </div>
+    </div>
+
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
