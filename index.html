@@ -50,6 +50,23 @@
             <div class="spinner"></div>
             <p>Analyzing reviews and generating imagery...</p>
         </div>
+        <div id="skeleton-loader" class="hidden">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-tabs">
+                <div class="skeleton-tab"></div>
+                <div class="skeleton-tab"></div>
+                <div class="skeleton-tab"></div>
+            </div>
+            <div class="skeleton-content">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+            </div>
+            <div class="skeleton-content">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line medium"></div>
+            </div>
+        </div>
         <div id="error-container" class="hidden"></div>
         <section id="results-container" aria-live="polite"></section>
     </main>
@@ -64,10 +81,18 @@
             <button id="modal-close-btn" aria-label="Close">&times;</button>
         </div>
         <div class="modal-content">
+            <div id="share-options">
+                <h4>Include Sections:</h4>
+                <label><input type="checkbox" name="share-section" value="summary" checked> Executive Summary</label>
+                <label><input type="checkbox" name="share-section" value="specs" checked> Specifications</label>
+                <label><input type="checkbox" name="share-section" value="proscons" checked> Pros & Cons</label>
+                <label><input type="checkbox" name="share-section" value="ratings" checked> Ratings</label>
+            </div>
             <button id="share-copy-text">Copy as Plain Text</button>
             <button id="share-copy-markdown">Copy as Markdown</button>
             <a id="share-reddit" href="#" target="_blank" rel="noopener noreferrer" class="share-link-btn">Share to Reddit</a>
             <a id="share-twitter" href="#" target="_blank" rel="noopener noreferrer" class="share-link-btn">Share to X (Twitter)</a>
+            <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="share-link-btn">Share to LinkedIn</a>
             <a id="share-email" href="#" class="share-link-btn">Share via Email</a>
         </div>
     </div>
